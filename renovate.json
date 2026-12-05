@@ -1,6 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>tamachi-go/.github:renovate-config"
-  ]
+  "description": "共通設定は tamachi-go/.github の renovate-config.json にある。GitHub Actions は Dependabot が担当するので、ここで Renovate が更新するのは mise.toml のツール (lefthook・Node.js) だけ。",
+  "extends": ["github>tamachi-go/.github:renovate-config"]
 }
