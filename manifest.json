@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PrintGocco - connpass 名刺印刷",
-  "version": "0.1.0",
+  "version": "0.1.5",
   "description": "connpassの参加者一覧をA4縦の名刺サイズ（91mm×55mm・10面）に並べて印刷するChrome拡張機能",
   "permissions": [
     "activeTab",
