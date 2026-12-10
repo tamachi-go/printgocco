@@ -1,2 +1,5 @@
 /sample/
 /*.zip
+
+# mise run spell が npm ci で作る
+/tools/_cspell/node_modules/
