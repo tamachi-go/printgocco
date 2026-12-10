@@ -1,23 +1,12 @@
 # 開発ツールのバージョンはここで一元管理する (Renovate の mise manager が更新する)
 [tools]
 lefthook = "2.2.4"
-node = "26.13.1" # tools/_cspell の npm ci と cspell
+node = "26.13.1" # tools/spell.sh が取ってくる cspell の npm ci と cspell
 
-# cspell の版は tools/_cspell の package.json と package-lock.json で固定する (Renovate の npm manager が更新する)
-[tasks."spell:deps"]
-hide = true
-dir = "tools/_cspell"
-# node_modules/.gitignore は、/tools/_cspell/node_modules/ の行がない古いコミットを checkout しても node_modules を無視させるため
-run = [
-  "npm ci --ignore-scripts --no-audit --no-fund",
-  "printf '*\\n' > node_modules/.gitignore",
-]
-sources = ["package.json", "package-lock.json"]
-outputs = ["node_modules/.package-lock.json", "node_modules/.gitignore"]
-
-# 中身と理由は tools/_cspell/spell.sh (mise は `mise run spell -- <files>` の引数を末尾に足して渡す)
-# bash で呼ぶのは、写した先で実行権限が落ちても動くようにするため
+# cspell と調べ方は tamachi-go/.github の tools/_cspell にあり、tools/spell.sh が SPELL_SHA のコミットのものを取ってきて流す (mise は `mise run spell -- <files>` の引数を末尾に足して渡す)
+# SPELL_SHA は Renovate (tamachi-go/.github の renovate-config.json) が .github の main に合わせて上げ、CI が通れば自動でマージする
+# bash で呼ぶのは、実行権限がなくても動くようにするため
 [tasks.spell]
 description = "cspell でスペルチェックする (引数なしで追跡しているファイル全体、引数でファイルを指定)"
-depends = ["spell:deps"]
-run = "bash tools/_cspell/spell.sh"
+run = "bash tools/spell.sh"
+env = { SPELL_SHA = "b6fd9749c417c1937c007872242139a8c800d6f0" }

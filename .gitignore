@@ -1,5 +1,5 @@
 /sample/
 /*.zip
 
-# mise run spell が npm ci で作る
+# 前の形 (各リポジトリに tools/_cspell を置く形) で mise run spell が作ったものを、移した後の clone でも無視するため
 /tools/_cspell/node_modules/

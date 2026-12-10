@@ -1,8 +1,0 @@
-{
-  "name": "printgocco-cspell",
-  "private": true,
-  "description": "mise run spell が使う cspell を package-lock.json で間接依存まで固定する",
-  "devDependencies": {
-    "cspell": "10.7.0"
-  }
-}
