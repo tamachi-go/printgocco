@@ -4,5 +4,5 @@ lefthook: mise exec -- lefthook
 pre-commit:
   commands:
     cspell:
-      # streetsidesoftware/cspell-action@v9.2.0 が使う版に合わせる
-      run: mise exec -- npx --yes cspell@10.4.0 --config ./cspell.config.yaml --no-must-find-files {staged_files}
+      # streetsidesoftware/cspell-action@v9.3.0 が使う版に合わせる
+      run: mise exec -- npx --yes cspell@10.5.2 --config ./cspell.config.yaml --no-must-find-files {staged_files}
