@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "共通設定は tamachi-go/.github の renovate-config.json にある。GitHub Actions は Dependabot が担当するので、ここで Renovate が更新するのは mise.toml のツール (lefthook・Node.js)、mise.toml の SPELL_SHA (cspell を取ってくる tamachi-go/.github のコミット。CI が通れば自動でマージする)、jdx/mise-action の with: version (mise 本体)。",
+  "description": "共通設定は tamachi-go/.github の renovate-config.json にあり、待ち期間と自動でマージする更新 (patch の更新と SPELL_SHA は CI が通れば自動でマージする) は同じリポジトリの docs/renovate.md にある。GitHub Actions は Dependabot が担当するので、ここで Renovate が更新するのは mise.toml のツール (lefthook・Node.js)、mise.toml の SPELL_SHA (cspell を取ってくる tamachi-go/.github のコミット)、jdx/mise-action の with: version (mise 本体)。",
   "extends": ["github>tamachi-go/.github:renovate-config"]
 }
