@@ -1,6 +1,6 @@
 # 開発ツールのバージョンはここで一元管理する (Renovate の mise manager が更新し、patch は待ち期間のあとで CI が通れば自動でマージする。tamachi-go/.github の docs/renovate.md)
 [tools]
-lefthook = "2.3.1"
+lefthook = "2.3.2"
 node = "26.15.0" # tools/spell.sh が取ってくる cspell の npm ci と cspell
 
 # cspell と調べ方は tamachi-go/.github の tools/_cspell にあり、tools/spell.sh が SPELL_SHA のコミットのものを取ってきて流す (mise は `mise run spell -- <files>` の引数を末尾に足して渡す)
