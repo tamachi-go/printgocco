@@ -1,0 +1,46 @@
+name: Prose
+
+# 必須チェックにできるよう、paths で絞らずに毎回起動し、関係するファイルが変わっていなければすぐ成功で終わる
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  prose:
+    runs-on: ubuntu-latest
+    # git fetch や npm ci が止まったときに既定の 360 分まで待たせない
+    timeout-minutes: 15
+    steps:
+      # PR の base と比べるのに履歴が要る
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check for relevant changes
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          status=0
+          git diff --quiet "$BASE" HEAD -- ':(icase)*.md' tools/prose.sh mise.toml .github/workflows/prose.yml || status=$?
+          case $status in
+          0)
+            echo "Markdown と検査の仕組みは変わっていないので、検査せずに終わります"
+            echo "relevant=false" >>"$GITHUB_OUTPUT"
+            ;;
+          1) echo "relevant=true" >>"$GITHUB_OUTPUT" ;;
+          # 比べられなかったときは、省略せずに落とす
+          *) exit "$status" ;;
+          esac
+      - uses: jdx/mise-action@v5.6.2
+        if: steps.changes.outputs.relevant == 'true'
+        with:
+          version: 2026.12.14
+      - run: mise run prose
+        if: steps.changes.outputs.relevant == 'true'
+        env:
+          # tools/prose.sh が、PROSE_SHA が tamachi-go/.github の main にあるかを確認するのに使う
+          GH_TOKEN: ${{ github.token }}
+          PROSE_BASE: ${{ github.event.pull_request.base.sha }}

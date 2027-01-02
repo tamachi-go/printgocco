@@ -6,6 +6,9 @@ workflows:
     '.github/workflows/cspell.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.6.2'
+    '.github/workflows/prose.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'

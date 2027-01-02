@@ -1,7 +1,7 @@
 # 開発ツールのバージョンはここで一元管理する (Renovate の mise manager が更新し、patch は待ち期間のあとで CI が通れば自動でマージする。tamachi-go/.github の docs/renovate.md)
 [tools]
 lefthook = "2.3.3"
-node = "26.15.1" # tools/spell.sh が取ってくる cspell の npm ci と cspell
+node = "26.15.1" # tools/spell.sh と tools/prose.sh が取ってくる cspell・textlint の npm ci と実行
 
 # cspell と調べ方は tamachi-go/.github の tools/_cspell にあり、tools/spell.sh が SPELL_SHA のコミットのものを取ってきて流す (mise は `mise run spell -- <files>` の引数を末尾に足して渡す)
 # SPELL_SHA は Renovate (tamachi-go/.github の renovate-config.json) が .github の main に合わせて上げ、CI が通れば自動でマージする
@@ -10,3 +10,10 @@ node = "26.15.1" # tools/spell.sh が取ってくる cspell の npm ci と cspel
 description = "cspell でスペルチェックする (引数なしで追跡しているファイル全体、引数でファイルを指定)"
 run = "bash tools/spell.sh"
 env = { SPELL_SHA = "3f3a0e5e8a6bcb904fde6662815e36a1e270c2fc" }
+
+# textlint とルール・辞書は tamachi-go/.github の tools/_textlint にあり、tools/prose.sh が PROSE_SHA のコミットのものを取ってくる
+# PROSE_SHA は Renovate が SPELL_SHA と同じ PR で上げる
+[tasks.prose]
+description = "Markdown の日本語を textlint で検査する (引数なしで main から変更した行、--staged でステージした行、--all で全体)"
+run = "bash tools/prose.sh"
+env = { PROSE_SHA = "529675b02f8dd8893efa8cc1e7c713366e6a8962" }
