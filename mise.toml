@@ -9,4 +9,4 @@ node = "26.15.1" # tools/spell.sh が取ってくる cspell の npm ci と cspel
 [tasks.spell]
 description = "cspell でスペルチェックする (引数なしで追跡しているファイル全体、引数でファイルを指定)"
 run = "bash tools/spell.sh"
-env = { SPELL_SHA = "cca31691e5eff00d32c1deeda15b8e628fae4691" }
+env = { SPELL_SHA = "3f3a0e5e8a6bcb904fde6662815e36a1e270c2fc" }
