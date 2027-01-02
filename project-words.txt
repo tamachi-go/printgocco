@@ -18,3 +18,6 @@ kato
 yoshida
 sasaki
 yamaguchi
+textlint
+icase
+esac

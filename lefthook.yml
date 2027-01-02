@@ -6,3 +6,5 @@ pre-commit:
     cspell:
       # CI と同じ cspell (mise.toml の SPELL_SHA で固定した tamachi-go/.github の tools/_cspell) で見る
       run: mise run spell -- {staged_files}
+    prose:
+      run: mise run prose -- --staged
