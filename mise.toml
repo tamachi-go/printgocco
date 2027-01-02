@@ -9,11 +9,11 @@ node = "26.15.1" # tools/spell.sh と tools/prose.sh が取ってくる cspell�
 [tasks.spell]
 description = "cspell でスペルチェックする (引数なしで追跡しているファイル全体、引数でファイルを指定)"
 run = "bash tools/spell.sh"
-env = { SPELL_SHA = "3f3a0e5e8a6bcb904fde6662815e36a1e270c2fc" }
+env = { SPELL_SHA = "51bb98d0422981b6f32d6717bcd9c8e91c32817b" }
 
 # textlint とルール・辞書は tamachi-go/.github の tools/_textlint にあり、tools/prose.sh が PROSE_SHA のコミットのものを取ってくる
 # PROSE_SHA は Renovate が SPELL_SHA と同じ PR で上げる
 [tasks.prose]
 description = "Markdown の日本語を textlint で検査する (引数なしで main から変更した行、--staged でステージした行、--all で全体)"
 run = "bash tools/prose.sh"
-env = { PROSE_SHA = "529675b02f8dd8893efa8cc1e7c713366e6a8962" }
+env = { PROSE_SHA = "51bb98d0422981b6f32d6717bcd9c8e91c32817b" }
